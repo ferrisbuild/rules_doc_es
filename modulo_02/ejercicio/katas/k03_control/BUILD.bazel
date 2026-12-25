@@ -1,0 +1,24 @@
+load("//katas:kata.bzl", "casos")
+load(":kata.bzl", "kata")
+
+casos(
+    kata,
+    ok = [
+        "iterativo",
+        "mutar_copia",
+    ],
+    trampas = [
+        "directa",
+        "mutua",
+        "por_parametro",
+        "rango_enorme",
+        "mutar_iterando",
+        "mutar_dict_iterando",
+    ],
+)
+
+# Tarea: anade aqui, de una en una, estas cargas y ejecuta `bazel query //katas/k03_control:all`.
+#   load(":con_while.bzl", "contar")
+#   load(":for_global.bzl", "CUADRADOS")
+#   load(":if_global.bzl", "MODO")
+#   load(":recursion_en_carga.bzl", "PROFUNDIDAD")

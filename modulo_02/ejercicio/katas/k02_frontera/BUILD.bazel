@@ -1,0 +1,61 @@
+load(":defs.bzl", "con_extra", "doc_indice", "doc_titulos", "listar_registro", "registrado")
+
+TITULOS = [
+    "intro",
+    "fases",
+]
+
+doc_titulos(
+    name = "titulos",
+    titulos = con_extra(TITULOS),
+)
+
+TITULOS.append("anadido en BUILD despues de instanciar")
+
+doc_indice(
+    name = "leer",
+    dep = ":titulos",
+    modo = "leer",
+)
+
+doc_indice(
+    name = "copiar",
+    dep = ":titulos",
+    extra = ["apendice"],
+    modo = "copiar",
+)
+
+[
+    doc_indice(
+        name = modo,
+        dep = ":titulos",
+        extra = ["apendice"],
+        modo = modo,
+        tags = ["manual"],
+    )
+    for modo in [
+        "mutar_attr",
+        "mutar_provider",
+        "mutar_dict",
+    ]
+]
+
+registrado(name = "intro")
+
+registrado(
+    name = "fases",
+    deps = [":intro"],
+)
+
+registrado(
+    name = "skyframe",
+    deps = [":intro"],
+)
+
+listar_registro(
+    name = "registro",
+    deps = [
+        ":fases",
+        ":skyframe",
+    ],
+)

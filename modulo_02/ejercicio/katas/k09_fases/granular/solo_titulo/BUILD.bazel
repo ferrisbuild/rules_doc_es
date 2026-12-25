@@ -1,0 +1,7 @@
+load("//katas/k09_fases/granular:titulo.bzl", "titulo")
+
+filegroup(
+    name = "doc",
+    srcs = [],
+    tags = [titulo("fases_de_bazel")],
+)

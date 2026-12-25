@@ -1,0 +1,32 @@
+load(":defs.bzl", "doc_bundle", "doc_library")
+
+doc_library(
+    name = "base",
+    srcs = ["//content:01_intro.md"],
+)
+
+doc_library(
+    name = "fases",
+    srcs = ["//content:02_fases.md"],
+    deps = [":base"],
+)
+
+doc_library(
+    name = "skyframe",
+    srcs = ["//content:03_skyframe.md"],
+    deps = [":base"],
+)
+
+doc_bundle(
+    name = "manual",
+    deps = [
+        ":fases",
+        ":skyframe",
+    ],
+)
+
+doc_bundle(
+    name = "manual_impuro",
+    concat = "//tools:concat_impuro.sh",
+    deps = [":fases"],
+)

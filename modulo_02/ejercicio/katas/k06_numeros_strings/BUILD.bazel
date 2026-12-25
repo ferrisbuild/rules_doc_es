@@ -1,0 +1,29 @@
+load("//katas:kata.bzl", "casos")
+load(":kata.bzl", "kata")
+
+casos(
+    kata,
+    ok = [
+        "enteros",
+        "potencia",
+        "strings",
+        "formato",
+        "formato_correcto",
+    ],
+    trampas = [
+        "iterar_string",
+        "porcentaje_con_tupla",
+        "formato_con_ancho",
+        "formato_con_atributo",
+        "sumar_string_e_int",
+        "d_con_string",
+        "dividir_por_cero",
+        "bool_mas_int",
+        "comparar_tipos",
+    ],
+)
+
+# Tarea: anade estas cargas de una en una y ejecuta `bazel query //katas/k06_numeros_strings:all`.
+#   load(":operador_potencia.bzl", "KIB")
+#   load(":fstring.bzl", "SALUDO")
+#   load(":concatenacion_implicita.bzl", "TEXTO")

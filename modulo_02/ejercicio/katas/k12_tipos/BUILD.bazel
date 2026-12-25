@@ -1,0 +1,19 @@
+load("//katas:kata.bzl", "casos")
+load(":kata.bzl", "kata")
+
+casos(
+    kata,
+    ok = [
+        "correcto",
+        "argumento_malo",
+        "elemento_malo",
+        "retorno_malo",
+        "local_mal_anotada",
+    ],
+)
+
+# Tarea: anade estas lineas de una en una y ejecuta `bazel query //katas/k12_tipos:all`,
+# primero sin flags y luego con --experimental_starlark_type_checking.
+#   load(":tipo_inexistente.bzl", "f")
+#   load(":anotado.scl", "g")
+#   LIMITE: int = 3

@@ -1,0 +1,16 @@
+load("//katas/k08_load/publico:defs.bzl", "formatos_soportados", "slug")
+
+filegroup(
+    name = slug(" Fases de Bazel "),
+    srcs = [],
+    tags = formatos_soportados(),
+)
+
+# Tarea: anade estas cargas de una en una y ejecuta `bazel query //katas/k08_load/consumidor:all`.
+#   load("//katas/k08_load/publico:defs.bzl", "FORMATOS")
+#   load("//katas/k08_load/publico:defs.bzl", "_slug")
+#   load("//katas/k08_load/privado:impl.bzl", "slug")
+#   load("//katas/k08_load/privado:impl.bzl", "_normalizar")
+#   load("//katas/k08_load/ciclo:a.bzl", "A")
+#   load("//katas/k08_load/sin_paquete:suelto.bzl", "SUELTO")
+#   load("//katas/k08_load:sin_paquete/suelto.bzl", "SUELTO")

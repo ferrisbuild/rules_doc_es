@@ -1,0 +1,10 @@
+load("//katas/k09_fases/granular:indice.bzl", "indice")
+
+filegroup(
+    name = "doc",
+    srcs = [],
+    tags = indice([
+        "intro",
+        "fases",
+    ]),
+)

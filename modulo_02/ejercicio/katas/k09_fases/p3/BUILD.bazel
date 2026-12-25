@@ -1,0 +1,14 @@
+load("//katas/k09_fases/lib:base.bzl", "EXTENSION")
+load("//katas/k09_fases/lib:defs.bzl", "doc")
+
+doc(name = "intro")
+
+doc(name = "fases")
+
+filegroup(
+    name = "fuentes",
+    srcs = glob(
+        ["*" + EXTENSION],
+        allow_empty = True,
+    ),
+)

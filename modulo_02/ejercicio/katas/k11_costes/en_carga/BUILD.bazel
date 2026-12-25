@@ -1,0 +1,10 @@
+load("//katas/k11_costes:defs.bzl", "concat")
+
+# El coste de esta linea se paga en loading, cada vez que se evalua este BUILD.
+NUMEROS = concat(20000)
+
+filegroup(
+    name = "en_carga",
+    srcs = [],
+    tags = ["%d elementos" % len(NUMEROS)],
+)

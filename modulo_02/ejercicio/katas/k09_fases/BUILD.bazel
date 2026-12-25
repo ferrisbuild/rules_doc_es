@@ -1,0 +1,7 @@
+load(":comun.bzl", "CONTENIDO")
+
+filegroup(
+    name = "desde_ext",
+    srcs = ["@generado//:v.txt"],
+    tags = [CONTENIDO.strip()],
+)

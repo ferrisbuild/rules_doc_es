@@ -1,0 +1,47 @@
+load("//katas:kata.bzl", "casos")
+load(":init.bzl", "kata_init")
+load(":kata.bzl", "kata")
+
+casos(
+    kata,
+    ok = [
+        "igualdad",
+        "identidad",
+        "json",
+        "como_clave",
+        "suma",
+    ],
+    trampas = [
+        "clave_mutable",
+        "asignar_campo",
+        "campo_no_declarado",
+        "campo_omitido",
+        "to_json",
+        "json_de_depset",
+        "comparar",
+        "suma_solapada",
+        "init_posicional",
+    ],
+)
+
+casos(
+    kata_init,
+    ok = [
+        "que_devuelve",
+        "normaliza",
+        "posicional",
+        "crudo_se_salta_init",
+        "misma_identidad",
+        "init_campo_de_menos",
+    ],
+    trampas = [
+        "campo_obligatorio",
+        "validacion",
+        "argumento_desconocido",
+        "posicional_no_aceptado",
+        "init_no_devuelve_dict",
+        "init_campo_de_mas",
+        "crudo_posicional",
+        "crudo_campo_desconocido",
+    ],
+)

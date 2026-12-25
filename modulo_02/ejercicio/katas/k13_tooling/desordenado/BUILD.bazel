@@ -1,0 +1,5 @@
+load(":defs.bzl", "doc_par")
+load("//katas/k13_tooling:defs.bzl", "doc_library")
+doc_library(srcs = ["z.md", "a.md"], name = "suelto", deps = [])
+doc_par("par", "a", "z")
+filegroup(name = "todo", srcs = [":suelto", ":par"])

@@ -1,0 +1,63 @@
+load(":defs.bzl", "doc_modo", "doc_ordenado", "doc_ordenado_bien", "inspeccionar")
+
+config_setting(
+    name = "es_opt",
+    values = {"compilation_mode": "opt"},
+)
+
+SEGUN_MODO = select({
+    ":es_opt": ["final.md"],
+    "//conditions:default": ["borrador.md"],
+})
+
+inspeccionar(SEGUN_MODO)
+
+doc_modo(
+    name = "manual",
+    srcs = ["intro.md"] + SEGUN_MODO,
+    etiqueta = select({
+        ":es_opt": "release",
+        "//conditions:default": "dev",
+    }),
+)
+
+doc_ordenado(
+    name = "ordenado",
+    srcs = [
+        "borrador.md",
+        "intro.md",
+    ],
+)
+
+doc_modo(
+    name = "sin_default",
+    srcs = select({":es_opt": ["final.md"]}),
+    tags = ["manual"],
+)
+
+doc_modo(
+    name = "condicion_inexistente",
+    srcs = select({
+        ":no_existe": ["final.md"],
+        "//conditions:default": [],
+    }),
+    tags = ["manual"],
+)
+
+doc_ordenado_bien(
+    name = "ordenado_select_bien",
+    srcs = ["intro.md"] + SEGUN_MODO,
+)
+
+# Tarea: anade estas lineas de una en una y ejecuta `bazel query //katas/k10_select:all`.
+#   print(len(SEGUN_MODO))
+#   print([s for s in SEGUN_MODO])
+#   print("final.md" in SEGUN_MODO)
+#   print(SEGUN_MODO + "intro.md")
+#   print(json.encode(SEGUN_MODO))
+#   print(select({}))
+#   doc_ordenado(name = "ordenado_select", srcs = SEGUN_MODO)
+#   doc_modo(name = SEGUN_MODO)
+#   doc_modo(name = "visible", visibility = select({":es_opt": ["//visibility:public"]}))
+#   doc_modo(name = "anidado", srcs = select({":es_opt": select({"//conditions:default": []})}))
+#   doc_modo(name = "tipo_malo", etiqueta = select({":es_opt": ["lista"], "//conditions:default": "texto"}))

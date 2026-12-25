@@ -1,0 +1,17 @@
+load("//katas:kata.bzl", "casos")
+load(":kata.bzl", "kata")
+
+casos(
+    kata,
+    ok = [
+        "leer",
+        "copiar",
+        "default_carga",
+        "interior",
+        "default_none",
+    ],
+    trampas = [
+        "mutar",
+        "default_analisis",
+    ],
+)

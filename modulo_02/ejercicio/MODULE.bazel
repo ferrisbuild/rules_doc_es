@@ -1,0 +1,10 @@
+module(
+    name = "adventure_m2",
+    version = "0.0.1",
+)
+
+bazel_dep(name = "buildifier_prebuilt", version = "10.3.0.2", dev_dependency = True)
+bazel_dep(name = "stardoc", version = "0.8.1", dev_dependency = True)
+
+fases_ext = use_extension("//katas/k09_fases:ext.bzl", "fases_ext")
+use_repo(fases_ext, "generado")

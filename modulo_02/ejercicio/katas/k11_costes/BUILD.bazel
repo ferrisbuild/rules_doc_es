@@ -1,0 +1,52 @@
+load(":defs.bzl", "MODOS", "coste")
+
+# Dos tamanos por modo para leer la curva: si doblar n dobla el tiempo es lineal; si lo cuadruplica, cuadratico.
+TAMANOS = {
+    "n": 4000,
+    "2n": 8000,
+    "grande": 40000,
+}
+
+[
+    coste(
+        name = "%s_%s" % (modo, sufijo),
+        modo = modo,
+        n = n,
+        tags = ["manual"],
+    )
+    for modo in MODOS
+    for sufijo, n in TAMANOS.items()
+]
+
+LINEALES = [
+    "aumentada",
+    "append",
+    "comprension",
+    "str_join",
+    "depset_transitive",
+]
+
+CUADRATICOS = [
+    "concat",
+    "str_concat",
+    "dict_copia",
+    "depset_tolist",
+]
+
+filegroup(
+    name = "lineales_grande",
+    srcs = [":%s_grande" % modo for modo in LINEALES],
+    tags = ["manual"],
+)
+
+filegroup(
+    name = "todos_n",
+    srcs = [":%s_n" % modo for modo in LINEALES + CUADRATICOS],
+    tags = ["manual"],
+)
+
+filegroup(
+    name = "todos_2n",
+    srcs = [":%s_2n" % modo for modo in LINEALES + CUADRATICOS],
+    tags = ["manual"],
+)

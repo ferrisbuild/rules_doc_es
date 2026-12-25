@@ -1,0 +1,39 @@
+load("@stardoc//stardoc:stardoc.bzl", "stardoc")
+load(":defs.bzl", "doc_library", "doc_set")
+
+doc_library(
+    name = "base",
+    srcs = ["base.md"],
+)
+
+doc_library(
+    name = "fases",
+    srcs = ["fases.md"],
+    deps = [":base"],
+)
+
+doc_library(
+    name = "skyframe",
+    srcs = ["skyframe.md"],
+)
+
+doc_set(
+    name = "manual",
+    capitulos = [
+        "base",
+        "fases",
+    ],
+)
+
+starlark_doc_extract(
+    name = "extract",
+    src = "defs.bzl",
+)
+
+# `manual`: el renderizador de stardoc arrastra protobuf y un JDK; no debe entrar en `//...`.
+stardoc(
+    name = "referencia",
+    out = "referencia.md",
+    input = "defs.bzl",
+    tags = ["manual"],
+)

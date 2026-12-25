@@ -1,0 +1,14 @@
+load("//katas/k01_freeze:kata.bzl", "registrar")
+
+LOCAL = ["creada en este BUILD"]
+
+LOCAL.append("mutada en este BUILD")
+
+# Tarea: descomenta la linea siguiente y predice el resultado de `bazel query` sobre este paquete.
+# registrar("desde otro paquete")
+
+filegroup(
+    name = "local",
+    srcs = [],
+    tags = LOCAL,
+)

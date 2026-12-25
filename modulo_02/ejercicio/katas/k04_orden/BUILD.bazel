@@ -1,0 +1,24 @@
+load("//katas:kata.bzl", "casos")
+load(":kata.bzl", "kata")
+
+casos(
+    kata,
+    ok = [
+        "dict_insercion",
+        "dict_fusion",
+        "set_basico",
+        "set_algebra",
+        "dedup_sin_set",
+        "orden_estable",
+        "claves_validas",
+    ],
+    trampas = [
+        "clave_float",
+        "clave_repetida",
+        "clave_lista",
+        "clave_set",
+        "clave_tupla_con_lista",
+        "ordenar_mixto",
+        "hash_de_int",
+    ],
+)

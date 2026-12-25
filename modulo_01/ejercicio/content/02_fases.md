@@ -1,0 +1,3 @@
+# Fases
+
+Loading, analysis, execution.

@@ -1,0 +1,25 @@
+load("//katas:kata.bzl", "casos")
+load(":kata.bzl", "kata")
+
+casos(
+    kata,
+    ok = [
+        "lambdas_en_comprension",
+        "lambdas_en_bucle",
+        "lambdas_con_captura",
+        "cierre_mutando_contenedor",
+        "sombra_de_global",
+        "variable_de_comprension",
+        "variable_de_for",
+        "alias",
+        "funciones_como_valores",
+    ],
+    trampas = [
+        "cierre_reasignando",
+        "leer_global_y_luego_asignar",
+        "aumentar_global",
+    ],
+)
+
+# Tarea: anade esta carga y ejecuta `bazel query //katas/k07_ambito:all`.
+#   load(":reasignar_global.bzl", "VERSION")
